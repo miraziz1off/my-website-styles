@@ -1,0 +1,189 @@
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  animation: fadeInBody 1.5s ease-in-out;
+}
+
+@keyframes fadeInBody {
+  from { opacity: 0; transform: scale(1.02); }
+  to { opacity: 1; transform: scale(1); }
+}
+nav {
+  animation: slideDown 1s ease-out;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.left-nav a {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.left-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0%;
+  height: 2px;
+  background: #473BF0;
+  transition: width 0.3s ease;
+}
+
+.left-nav a:hover {
+  color: #473BF0;
+}
+
+.left-nav a:hover::after {
+  width: 100%;
+}
+.container-header {
+  animation: fadeUp 1.2s ease-in-out;
+}
+
+.header-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.header-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: shine 3s infinite;
+}
+
+@keyframes shine {
+  0% { left: -100%; }
+  100% { left: 200%; }
+}
+.blocks-services .block-services {
+  opacity: 0;
+  animation: popIn 1s ease forwards;
+}
+
+.blocks-services .block-services:nth-child(1) { animation-delay: 0.3s; }
+.blocks-services .block-services:nth-child(2) { animation-delay: 0.6s; }
+.blocks-services .block-services:nth-child(3) { animation-delay: 0.9s; }
+
+@keyframes popIn {
+  0% { transform: scale(0.8) translateY(40px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.block-services:hover {
+  transform: translateY(-10px) scale(1.05);
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+.about-us {
+  opacity: 0;
+  animation: fadeUp 1.5s ease forwards;
+  animation-delay: 0.5s;
+}
+
+@keyframes fadeUp {
+  from { transform: translateY(60px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.about-img.main {
+  animation: float 4s ease-in-out infinite;
+}
+
+.about-img.sub1 {
+  animation: float 5s ease-in-out infinite reverse;
+}
+
+.about-img.sub2 {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.why-item {
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp 1.2s ease forwards;
+}
+
+.why-item:nth-child(1) { animation-delay: 0.2s; }
+.why-item:nth-child(2) { animation-delay: 0.4s; }
+.why-item:nth-child(3) { animation-delay: 0.6s; }
+.why-item:nth-child(4) { animation-delay: 0.8s; }
+
+.why-item:hover {
+  transform: translateY(-5px) scale(1.03);
+  transition: 0.4s ease;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+.portfolio .work-card {
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+}
+
+.portfolio .work-card:nth-child(1) { animation-delay: 0.3s; }
+.portfolio .work-card:nth-child(2) { animation-delay: 0.6s; }
+.portfolio .work-card:nth-child(3) { animation-delay: 0.9s; }
+
+.work-card:hover {
+  transform: scale(1.05) rotate(1deg);
+  transition: 0.4s ease;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+.reviews {
+  opacity: 0;
+  animation: fadeUp 1.3s ease forwards;
+  animation-delay: 0.7s;
+}
+
+.reviews img {
+  border-radius: 50%;
+  animation: zoomIn 1.2s ease;
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.cta-launch {
+  animation: pulse 3s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(71,59,240,0); }
+  50% { transform: scale(1.03); box-shadow: 0 0 30px rgba(71,59,240,0.3); }
+}
+
+footer {
+  animation: fadeIn 2s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.title-header, .title-services, .title-about, .why-title, .portfolio-title {
+  background: linear-gradient(90deg, #473BF0, #F64B4B, #473BF0);
+  background-size: 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s infinite linear;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
